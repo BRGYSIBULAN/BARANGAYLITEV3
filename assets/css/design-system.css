@@ -817,3 +817,20 @@ input[type=checkbox] { width:22px; height:22px; min-height:22px; accent-color:va
   [data-theme=modern-lgu] .verification-form input,
   [data-theme=modern-lgu] .access-card input:not([type=checkbox]) { font-size:16px; }
 }
+
+/* 11. Staff task hierarchy, shortcuts and settings presentation. */
+.dashboard-shortcuts { margin-block:0 2rem; }
+.dashboard-shortcuts h2,.dashboard-section-title { font-size:1.15rem; font-weight:750; margin:0 0 1rem; }
+.dashboard-shortcut-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
+.dashboard-shortcut { position:relative; display:grid; gap:.5rem; min-width:0; min-height:116px; padding:1.1rem 2.25rem 1.1rem 1.1rem; border:1px solid var(--line); border-radius:var(--radius); background:var(--paper); color:var(--ink); text-decoration:none; }
+.dashboard-shortcut strong { font-size:.92rem; line-height:1.4; }
+.dashboard-shortcut > span:not(.shortcut-arrow) { color:var(--muted); font-size:.79rem; line-height:1.5; }
+.dashboard-shortcut .shortcut-arrow { position:absolute; top:1.1rem; right:.9rem; color:var(--primary); font-weight:750; }
+a.dashboard-shortcut:hover { border-color:var(--primary); box-shadow:0 5px 18px #14251f12; }
+.settings-grid { align-items:start; }
+.settings-card > button { margin-top:.75rem; }
+.settings-availability { margin-bottom:1.5rem; }
+.settings-availability .maintenance-control { border-left:4px solid #a32424; }
+.settings-availability .maintenance-control > h2 { font-size:1.25rem; margin-top:.7rem; }
+@media(max-width:1200px) { .dashboard-shortcut-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:520px) { .dashboard-shortcut-grid { grid-template-columns:1fr; gap:.65rem; } .dashboard-shortcut { min-height:84px; } }

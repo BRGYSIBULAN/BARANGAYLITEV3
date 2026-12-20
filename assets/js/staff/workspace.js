@@ -33,6 +33,22 @@ export const STAFF_CONTENT_ROUTES = Object.freeze([
   { key: 'pages', label: CONTENT.pages.label, glyph: '▥' },
 ]);
 
+/** Presentation-only grouping of already authorized routes. Never adds a route. */
+export function groupStaffRoutes(routes, isAdmin) {
+  const groups = [
+    { label: '', keys: ['dashboard'] },
+    { label: 'ID & PEOPLE', keys: ['verification', 'officials', 'directory-staff', 'directory-functionaries'] },
+    { label: 'PUBLIC CONTENT', keys: ['announcements', 'services', 'disclosures', 'forms', 'gallery_items', 'pages'] },
+    { label: isAdmin ? 'WEBSITE SETTINGS' : 'TEMPORARY ACCESS', keys: ['covers', 'design-studio', 'settings', 'visibility'] },
+    { label: isAdmin ? 'SYSTEM & SECURITY' : 'SYSTEM ACCESS', keys: ['editors', 'activity', 'usage'] },
+  ];
+  const known = new Set(groups.flatMap(group => group.keys));
+  const ordered = groups.map(group => ({ label: group.label, items: group.keys.map(key => routes.find(route => route.key === key)).filter(Boolean) }));
+  const other = routes.filter(route => !known.has(route.key));
+  if (other.length) ordered.push({ label: 'OTHER MODULES', items: other });
+  return ordered.filter(group => group.items.length);
+}
+
 /** Verify an active database profile before revealing any staff navigation or private records. */
 export async function startWorkspace(workspace) {
   const status = document.querySelector('#status'), view = document.querySelector('#view');
@@ -68,20 +84,20 @@ export async function startWorkspace(workspace) {
     nav.replaceChildren();
     const navBrand = el('div', '', { class: 'nav-brand' }); navBrand.append(el('span', 'B', { class: 'nav-mark', 'aria-hidden': 'true' }), el('strong', 'BRGYSI'), el('small', isAdmin ? 'SYSTEM ADMIN' : 'CONTENT ADMIN')); nav.append(navBrand);
     const list = el('ul');
-    let directoryGroupAdded = false, managementGroupAdded = false;
-    routes.forEach(({ key, label, glyph, parent }, index) => {
-      if (index === 1) list.append(el('li', 'PUBLIC CONTENT', { class: 'nav-group' }));
-      if (parent === 'directory' && !directoryGroupAdded) {
-        const directory = el('li', '', { class: 'nav-directory-parent' });
-        directory.append(el('span', '☷', { class: 'nav-icon', 'aria-hidden': 'true' }), el('strong', 'Directory'));
-        list.append(directory); directoryGroupAdded = true;
+    for (const group of groupStaffRoutes(routes, isAdmin)) {
+      if (group.label) list.append(el('li', group.label, { class: 'nav-group' }));
+      let directoryGroupAdded = false;
+      for (const { key, label, glyph, parent } of group.items) {
+        if (parent === 'directory' && !directoryGroupAdded) {
+          const directory = el('li', '', { class: 'nav-directory-parent' });
+          directory.append(el('span', '☷', { class: 'nav-icon', 'aria-hidden': 'true' }), el('strong', 'Directory'));
+          list.append(directory); directoryGroupAdded = true;
+        }
+        const li = el('li', '', { class: parent === 'directory' ? 'nav-subitem' : null }), link = el('a', '', { href: '#' + key });
+        link.append(el('span', glyph, { class: 'nav-icon', 'aria-hidden': 'true' }), el('span', label)); li.append(link); list.append(li);
       }
-      if (!managementGroupAdded && protectedRoutes.some(item => item.key === key)) {
-        list.append(el('li', isAdmin ? 'SYSTEM MANAGEMENT' : 'TEMPORARY ACCESS', { class: 'nav-group' })); managementGroupAdded = true;
-      }
-      const li = el('li', '', { class: parent === 'directory' ? 'nav-subitem' : null }), link = el('a', '', { href: '#' + key }); link.append(el('span', glyph, { class: 'nav-icon', 'aria-hidden': 'true' }), el('span', label)); li.append(link); list.append(li);
-    });
-    nav.append(list, el('p', 'Existing data. Clearer controls.', { class: 'nav-footnote' })); nav.hidden = false;
+    }
+    nav.append(list, el('p', 'BRGYSI · Barangay Sibulan', { class: 'nav-footnote' })); nav.hidden = false;
     const menu = el('button', '☰ Modules', { type: 'button', class: 'menu-toggle', 'aria-controls': 'navigation', 'aria-expanded': 'false' });
     const closeMenu = () => { document.body.classList.remove('nav-open'); menu.setAttribute('aria-expanded', 'false'); };
     menu.addEventListener('click', () => { const open = document.body.classList.toggle('nav-open'); menu.setAttribute('aria-expanded', String(open)); });

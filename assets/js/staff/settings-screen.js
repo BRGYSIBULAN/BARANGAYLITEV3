@@ -21,8 +21,8 @@ export function mountSettings(root, services, isCurrent) {
   const active = () => !disposed && isCurrent();
   const reload = button('Reload settings', () => load());
   heading(root, 'Page settings', 'Edit the real public homepage, barangay identity, and contact details. Maintenance controls are separate from notice editing.', [reload, el('a', 'View public website ↗', { href: '../index.html', target: '_blank', rel: 'noopener', class: 'button' })]);
-  const availability = el('div'); const slot = el('div', '', { class: 'dashboard-grid' });
-  const message = el('p', 'Loading saved settings…', { role: 'status', 'aria-live': 'polite', class: 'module-message' }); root.append(message, availability, slot);
+  const availability = el('div', '', { class: 'settings-availability' }); const slot = el('div', '', { class: 'dashboard-grid settings-grid' });
+  const message = el('p', 'Loading saved settings…', { role: 'status', 'aria-live': 'polite', class: 'module-message' }); root.append(message, el('h2', 'Website information', { class: 'dashboard-section-title' }), slot, el('h2', 'Website availability', { class: 'dashboard-section-title' }), availability);
   function controlsDisabled(value) { root.querySelectorAll('button').forEach(control => { control.disabled = value; }); }
   function editGroup(group, settings) {
     const fields = group.keys.map(key => ({ key, type: key.endsWith('_url') ? 'url' : key === 'email' ? 'email' : ['hero_text', 'address', 'maintenance_message'].includes(key) ? 'textarea' : 'text', wide: true, required: ['barangay_name', 'hero_title'].includes(key), max: key === 'maintenance_title' ? 100 : key === 'maintenance_message' ? 500 : 20000 }));
@@ -44,7 +44,7 @@ export function mountSettings(root, services, isCurrent) {
     const enabled = settings.maintenance_mode === true;
     const panel = el('section', '', { class: 'dashboard-panel maintenance-control', 'aria-label': 'Maintenance mode controls' });
     panel.append(el('span', enabled ? 'ON · Public website paused' : 'OFF · Public website live', { class: `status-badge ${enabled ? 'warning' : 'good'}` }), el('h2', 'Maintenance mode'),
-      el('p', 'When enabled, all public website pages and ID verification show the maintenance notice. The Admin Portal and authenticated dashboards remain accessible.'),
+      el('p', 'When enabled, all public website pages and ID verification show the maintenance notice. Printed Barangay ID QR codes cannot be verified until maintenance is disabled. The Admin Portal and authenticated dashboards remain accessible.'),
       el('p', 'Already-open public pages recheck on focus, navigation, and at least once per minute while visible.', { class: 'muted compact' }));
     const actions = el('div', '', { class: 'cluster' });
     actions.append(button(enabled ? 'Disable maintenance mode' : 'Enable maintenance mode', async () => {
@@ -52,7 +52,7 @@ export function mountSettings(root, services, isCurrent) {
       const next = !enabled;
       const confirmed = await confirmationDialog({
         title: next ? 'Enable maintenance mode?' : 'Reopen the public website?',
-        description: next ? 'Public pages and ID verification will be paused. Staff access stays available.' : 'Maintenance mode will be disabled and all public pages will become available again.',
+        description: next ? 'Public pages and all issued Barangay ID QR verification links will be temporarily unavailable. Staff access stays available. Enable only when necessary.' : 'Maintenance mode will be disabled and all public pages will become available again.',
         confirmLabel: next ? 'Enable maintenance' : 'Reopen website',
         destructive: next,
       });
@@ -80,7 +80,7 @@ export function mountSettings(root, services, isCurrent) {
       drawMaintenance(settings); slot.replaceChildren();
       if (message.textContent === 'Loading saved settings…') message.textContent = 'Live settings loaded. Use an Edit button below to make changes.';
       GROUPS.forEach(group => {
-        const card = el('section', '', { class: 'dashboard-panel' }); card.append(el('h3', group.title));
+        const card = el('section', '', { class: 'dashboard-panel settings-card' }); card.append(el('h3', group.title));
         group.keys.forEach(key => { const row = el('div', '', { class: 'setting-row' }); row.append(el('small', labelFor(key)), el('p', typeof settings[key] === 'boolean' ? (settings[key] ? 'Enabled' : 'Disabled') : settings[key] || 'Not set')); card.append(row); });
         card.append(button('Edit ' + group.title.toLowerCase(), () => editGroup(group, settings))); slot.append(card);
       });
