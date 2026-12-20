@@ -425,3 +425,25 @@ test('failed section save retains the draft for retry', async () => {
     assert.equal([...fixture.root.querySelectorAll('button')].find(node => node.textContent === 'Save Hero').disabled, false);
   } finally { fixture.cleanup(); }
 });
+
+test('verification presentation labels all existing outcomes and never exposes private fields', () => {
+  for (const [status, state, title] of [['ACTIVE','valid','Valid ID'],['EXPIRED','expired','Expired ID'],['INACTIVE','inactive','Inactive ID'],['UNKNOWN','inactive','Inactive ID']]) {
+    const view = verificationResult({ status, control_number:'SAMPLE-ID', full_name:'Sample record', private_note:'Never display' });
+    assert.equal(view.getAttribute('data-result-state'), state);
+    assert.equal(view.querySelector('h2').textContent, title);
+    assert.equal(view.querySelector('svg').getAttribute('aria-hidden'), 'true');
+    assert.doesNotMatch(view.textContent, /Never display/);
+  }
+  const missing = verificationResult(null);
+  assert.equal(missing.getAttribute('data-result-state'), 'missing');
+  assert.equal(missing.querySelector('h2').textContent, 'No matching ID found');
+  assert.equal(missing.querySelector('.id-details'), null);
+});
+
+test('Modern LGU verification shortcut retains its original URL and visibility setting', () => {
+  const settings = { barangay_name:'Sibulan' };
+  const home = publicHome(settings, {}, presetDesign(), { preview:true });
+  assert.equal(home.querySelector('.hero-verify-action').getAttribute('href'), 'verify.html');
+  const hidden = publicHome(settings, {}, presetDesign(), { preview:true, visibility:{ version:1, modules:{verify:false}, groups:{} } });
+  assert.equal(hidden.querySelector('.hero-verify-action'), null);
+});

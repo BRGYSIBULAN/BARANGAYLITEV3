@@ -20,6 +20,8 @@ import { mountActivity } from './activity-screen.js?v=74ce2e2fa5b2';
 import { DELEGATED_MODULES } from '../data/permissions.js?v=74ce2e2fa5b2';
 import { DIRECTORY_ROUTE_KEYS, mountDirectory } from './directory-screen.js?v=74ce2e2fa5b2';
 
+import { civicIcon } from '../design/icons.js?v=74ce2e2fa5b2';
+
 /** Staff navigation groups one database-backed Directory into three focused managers. */
 export const STAFF_CONTENT_ROUTES = Object.freeze([
   { key: 'announcements', label: CONTENT.announcements.label, glyph: '▤' },
@@ -87,14 +89,14 @@ export async function startWorkspace(workspace) {
     for (const group of groupStaffRoutes(routes, isAdmin)) {
       if (group.label) list.append(el('li', group.label, { class: 'nav-group' }));
       let directoryGroupAdded = false;
-      for (const { key, label, glyph, parent } of group.items) {
+      for (const { key, label, parent } of group.items) {
         if (parent === 'directory' && !directoryGroupAdded) {
           const directory = el('li', '', { class: 'nav-directory-parent' });
-          directory.append(el('span', '☷', { class: 'nav-icon', 'aria-hidden': 'true' }), el('strong', 'Directory'));
+          directory.append(civicIcon('people', 'nav-icon'), el('strong', 'Directory'));
           list.append(directory); directoryGroupAdded = true;
         }
         const li = el('li', '', { class: parent === 'directory' ? 'nav-subitem' : null }), link = el('a', '', { href: '#' + key });
-        link.append(el('span', glyph, { class: 'nav-icon', 'aria-hidden': 'true' }), el('span', label)); li.append(link); list.append(li);
+        link.append(civicIcon(key, 'nav-icon'), el('span', label)); li.append(link); list.append(li);
       }
     }
     nav.append(list, el('p', 'BRGYSI · Barangay Sibulan', { class: 'nav-footnote' })); nav.hidden = false;

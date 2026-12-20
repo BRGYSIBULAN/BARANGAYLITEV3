@@ -834,3 +834,30 @@ a.dashboard-shortcut:hover { border-color:var(--primary); box-shadow:0 5px 18px 
 .settings-availability .maintenance-control > h2 { font-size:1.25rem; margin-top:.7rem; }
 @media(max-width:1200px) { .dashboard-shortcut-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:520px) { .dashboard-shortcut-grid { grid-template-columns:1fr; gap:.65rem; } .dashboard-shortcut { min-height:84px; } }
+
+/* 12. Local outline icons and a clearer public identity-verification result. */
+.civic-icon,.workspace-nav svg.nav-icon { display:inline-block; width:1.2em; height:1.2em; flex:none; vertical-align:middle; }
+.workspace-nav svg.nav-icon { width:20px; height:20px; }
+.hero-verify-action { gap:.65rem; min-height:48px; }
+.verify-method-title { display:flex; align-items:center; gap:.65rem; }
+.verify-method-title .civic-icon { color:var(--primary); width:24px; height:24px; }
+.verification-result { --result-ink:#46564f; --result-bg:#eef1f0; border-top-color:var(--result-ink); }
+.verification-result[data-result-state=valid] { --result-ink:#206541; --result-bg:#e5f3e9; }
+.verification-result[data-result-state=expired] { --result-ink:#80520c; --result-bg:#fff0d6; }
+.verification-result[data-result-state=inactive],.verification-result[data-result-state=missing] { --result-ink:#a32424; --result-bg:#fcebec; }
+.verification-result-header { display:flex; align-items:center; gap:1rem; padding-bottom:1.1rem; margin-bottom:1.15rem; border-bottom:1px solid var(--line); }
+.verification-state-icon { display:grid; place-items:center; width:52px; height:52px; border-radius:50%; flex:none; background:var(--result-bg); color:var(--result-ink); }
+.verification-state-icon svg { width:27px; height:27px; }
+.verification-result-header .eyebrow { margin:0 0 .25rem; }
+.verification-result .verification-state-title { color:var(--result-ink); font-size:1.35rem; margin:0; }
+.verification-person { font-size:clamp(1.3rem,3vw,1.8rem); overflow-wrap:anywhere; margin-bottom:1.2rem; }
+.verification-result .id-details { background:var(--canvas); padding:1rem; border-radius:calc(var(--radius) * .75); }
+.verification-result .id-details dd { overflow-wrap:anywhere; }
+.verification-guidance { margin:1rem 0 0; }
+@media(max-width:520px) {
+  [data-theme=modern-lgu] .hero-copy .quick-links { display:grid; grid-template-columns:1fr; gap:.65rem; }
+  [data-theme=modern-lgu] .hero-copy .quick-links .button { width:100%; min-height:48px; }
+  .verification-result-header { gap:.7rem; }
+  .verification-state-icon { width:44px; height:44px; }
+  .verification-result .verification-state-title { font-size:1.2rem; }
+}

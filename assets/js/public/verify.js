@@ -15,16 +15,27 @@ import { watchAvailability, maintenanceSurface } from './availability.js?v=74ce2
 import { defaultVisibility, moduleVisible } from '../data/visibility.js?v=74ce2e2fa5b2';
 import { watchVisibility, unavailableSurface } from './visibility.js?v=74ce2e2fa5b2';
 
+import { civicIcon } from '../design/icons.js?v=74ce2e2fa5b2';
+
 /** Render only the fields authorized by the existing public verification RPC. */
 export function verificationResult(record) {
   const result = el('section', '', { class: 'verification-result', 'aria-label': 'Verification result' });
-  if (!record) { result.append(el('h2', 'No matching ID found'), el('p', 'Check the ID number and last name, or scan the QR printed on the ID.')); return result; }
+  const state = !record ? 'missing' : record.status === 'ACTIVE' ? 'valid' : record.status === 'EXPIRED' ? 'expired' : 'inactive';
+  result.setAttribute('data-result-state', state);
+  const header = el('div', '', { class: 'verification-result-header' });
+  const symbol = el('span', '', { class: 'verification-state-icon' });
+  symbol.append(civicIcon(state === 'valid' ? 'check' : 'alert'));
+  const copy = el('div');
+  const status = { valid: 'Valid ID', expired: 'Expired ID', inactive: 'Inactive ID', missing: 'No matching ID found' }[state];
+  copy.append(el('p', 'BARANGAY ID VERIFICATION', { class: 'eyebrow muted' }), el('h2', status, { class: 'verification-state-title' }));
+  header.append(symbol, copy); result.append(header);
+  if (!record) { result.append(el('p', 'Check the ID number and last name, or scan the QR printed on the ID.')); return result; }
   // The original RPC has already applied its expiry rule; the viewer's clock must not override it.
-  const state = record.status === 'ACTIVE' ? 'Valid' : record.status === 'EXPIRED' ? 'Expired' : 'Inactive';
-  result.append(el('span', state === 'Valid' ? '✓ Valid ID' : state + ' ID', { class: `status-badge ${state === 'Valid' ? 'good' : 'warning'}` }), el('h2', fullName(record)));
+  result.append(el('h3', fullName(record), { class: 'verification-person' }));
   const details = el('dl', '', { class: 'id-details' });
   for (const [key, label] of [['control_number', 'ID number'], ['date_acquired', 'Date acquired'], ['expiration_date', 'Expiration date']]) { details.append(el('dt', label), el('dd', record[key] || 'Not recorded')); }
-  result.append(details, el('p', 'This checks the stored ID record. Compare the result with the physical ID and its holder.', { class: 'muted compact' })); return result;
+  const guidance = el('p', 'This checks the stored ID record. Compare the result with the physical ID and its holder.', { class: 'muted compact verification-guidance' });
+  result.append(details, guidance); return result;
 }
 
 /** Scanner lifetime is tied to the page; hidden/closed pages release the camera immediately. */
@@ -34,7 +45,7 @@ export function mountVerification(root, service, { checkAvailability = async () 
   const number = el('input', '', { id: 'id-number', name: 'control_number', required: '', minlength: 4, maxlength: 40, pattern: '[A-Za-z0-9-]+', autocomplete: 'off', placeholder: 'Enter the printed ID number' });
   const lastName = el('input', '', { id: 'last-name', name: 'last_name', required: '', maxlength: 80, autocomplete: 'off', placeholder: 'Enter last name' });
   const submit = el('button', 'Verify ID →', { type: 'submit', class: 'primary' });
-  manual.append(el('h2', 'Search by ID number'), el('p', 'Last name is required by the existing verification system.', { class: 'muted' }), el('label', 'ID number', { for: 'id-number' }), number, el('label', 'Last name', { for: 'last-name' }), lastName, submit);
+  manual.append(el('h2', 'Search by ID number', { class: 'verify-method-title' }), el('p', 'Last name is required by the existing verification system.', { class: 'muted' }), el('label', 'ID number', { for: 'id-number' }), number, el('label', 'Last name', { for: 'last-name' }), lastName, submit);
   const scan = el('section', '', { class: 'scanner-panel' });
   const video = el('video', '', { muted: '', playsinline: '', hidden: '', 'aria-label': 'Live camera preview for QR scanning' });
   video.muted = true;
@@ -42,7 +53,9 @@ export function mountVerification(root, service, { checkAvailability = async () 
   const file = el('input', '', { type: 'file', id: 'scan-image', accept: 'image/png,image/jpeg,image/webp' });
   const scanStatus = el('p', 'Camera is off.', { role: 'status', class: 'muted compact' });
   const controls = el('div', '', { class: 'cluster' }); controls.append(start, stop);
-  scan.append(el('h2', 'Or scan the ID QR'), el('p', 'Use the camera or select a QR photo. Processing happens on this device.', { class: 'muted' }), video, controls, scanStatus, el('label', 'Scan a saved QR image', { for: 'scan-image' }), file);
+  scan.append(el('h2', 'Or scan the ID QR', { class: 'verify-method-title' }), el('p', 'Use the camera or select a QR photo. Processing happens on this device.', { class: 'muted' }), video, controls, scanStatus, el('label', 'Scan a saved QR image', { for: 'scan-image' }), file);
+  manual.querySelector('h2').prepend(civicIcon('id'));
+  scan.querySelector('h2').prepend(civicIcon('qr'));
   const columns = el('div', '', { class: 'verify-options' }); columns.append(manual, scan);
   const result = el('div', '', { class: 'verification-output', role: 'status', 'aria-live': 'polite' }); root.append(columns, result);
   function stopCamera() { cameraGeneration++; scanner?.destroy(); scanner = undefined; video.srcObject?.getTracks().forEach(track => track.stop()); video.srcObject = null; video.hidden = true; start.disabled = false; stop.disabled = true; scanStatus.textContent = 'Camera is off.'; }

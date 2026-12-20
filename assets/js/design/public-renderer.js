@@ -7,6 +7,7 @@ import { element as el, safeLink } from '../core/dom.js?v=74ce2e2fa5b2';
 import { PRESETS, normalizeDesign } from './model.js?v=74ce2e2fa5b2';
 import { createCarousel } from '../public/carousel.js?v=74ce2e2fa5b2';
 import { defaultVisibility, moduleVisible } from '../data/visibility.js?v=74ce2e2fa5b2';
+import { civicIcon } from './icons.js?v=74ce2e2fa5b2';
 export const SECTIONS = Object.freeze({ announcements: ['Latest updates', 'News & advisories'], services: ['For every resident', 'Barangay services'], officials: ['Public leadership', 'Your barangay officials'], disclosures: ['Open governance', 'Transparency & reports'], gallery_items: ['Life in our barangay', 'Community gallery'], pages: ['Our barangay', 'About & programs'], forms: ['Ready to download', 'Forms & documents'], directory_entries: ['Stay connected', 'Contact directory'] });
 
 /** All links/images are constrained to HTTPS; database HTML is displayed as text, not executed. */
@@ -262,7 +263,11 @@ export function publicHome(settings, content, config, { preview = false, errors 
     copy.append(search);
   } else {
     const actions = el('div', '', { class: 'quick-links' });
-    if (moduleVisible(visibility, 'services')) actions.append(el('a', 'Explore services →', { class: 'button primary', href: '#services' }));
+    if (design.preset === 'modern-lgu' && moduleVisible(visibility, 'verify')) {
+      const verify = el('a', '', { class: 'button primary hero-verify-action', href: 'verify.html' });
+      verify.append(civicIcon('qr'), el('span', 'Verify Barangay ID')); actions.append(verify);
+    }
+    if (moduleVisible(visibility, 'services')) actions.append(el('a', 'Explore services →', { class: design.preset === 'modern-lgu' && moduleVisible(visibility, 'verify') ? 'button' : 'button primary', href: '#services' }));
     if (moduleVisible(visibility, 'announcements')) actions.append(el('a', 'Latest announcements', { class: 'button', href: '#announcements' }));
     if (actions.children.length) copy.append(actions);
   }
