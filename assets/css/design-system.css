@@ -742,3 +742,78 @@ input[type=checkbox] { width:22px; height:22px; min-height:22px; accent-color:va
   /* Heading is child one; an even last-child index means an odd card count. */
   [data-officials-layout] .official-tier-councilors:not(.official-tier-single) > .official-card:last-child:nth-child(even) { grid-column:1/-1; width:100%; max-width:170px; justify-self:center; }
 }
+
+/* 10. BRGYSI civic interface refresh.
+   Presentation only, scoped to Modern LGU; saved Design Studio tokens and
+   all other presets remain authoritative. No QR, routing or data changes. */
+[data-theme=modern-lgu] .public-header {
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 4px 18px #14251f08;
+}
+[data-theme=modern-lgu] .masthead .brand strong { font-weight:750; letter-spacing:-.025em; }
+[data-theme=modern-lgu] .public-nav { background:var(--paper); border-top:1px solid var(--line); }
+[data-theme=modern-lgu] .public-nav a,
+[data-theme=modern-lgu] .nav-menu summary { font-size:.87rem; }
+[data-theme=modern-lgu] .hero h1 { letter-spacing:-.045em; font-weight:750; line-height:1.08; }
+[data-theme=modern-lgu] .hero-copy > p:not(.eyebrow) { font-size:1.04rem; line-height:1.7; }
+[data-theme=modern-lgu] .hero.has-cover { box-shadow:0 14px 38px #14251f1a; }
+[data-theme=modern-lgu] .resident-desk { border:1px solid color-mix(in srgb,currentColor 22%,transparent); }
+[data-theme=modern-lgu] .resident-desk a { min-height:44px; align-items:center; }
+[data-theme=modern-lgu] .resident-desk a:hover { text-decoration:underline; }
+[data-theme=modern-lgu] .section-heading h2 { font-weight:750; }
+[data-theme=modern-lgu] .section-heading a { min-height:44px; display:inline-flex; align-items:center; white-space:normal; }
+[data-theme=modern-lgu] .content-card h3 { line-height:1.35; }
+[data-theme=modern-lgu] .content-card p { line-height:1.65; }
+[data-theme=modern-lgu][data-card-style=outlined] .content-card:hover {
+  border-color:color-mix(in srgb,var(--ink) 45%,var(--line));
+}
+[data-theme=modern-lgu] .footer-column a { min-height:44px; }
+[data-theme=modern-lgu] .footer-column h3 { font-weight:750; }
+
+[data-theme=modern-lgu] .workspace-header { box-shadow:0 3px 16px #14251f0a; }
+[data-theme=modern-lgu] .workspace-nav a { font-size:.84rem; min-height:44px; }
+[data-theme=modern-lgu] .workspace-nav .nav-subitem a { font-size:.79rem; min-height:44px; }
+[data-theme=modern-lgu] .workspace-nav .nav-group { font-size:.65rem; font-weight:750; }
+[data-theme=modern-lgu] .workspace-main > h1,
+[data-theme=modern-lgu] .module-heading h1 { letter-spacing:-.035em; font-weight:750; }
+[data-theme=modern-lgu] .metric-card,
+[data-theme=modern-lgu] .dashboard-panel { border-radius:var(--radius); }
+[data-theme=modern-lgu] .metric-label { font-size:.8rem; }
+[data-theme=modern-lgu] .metric-value { font-variant-numeric:tabular-nums; font-weight:750; }
+[data-theme=modern-lgu] .dashboard-panel h3 { font-size:1.1rem; font-weight:700; }
+[data-theme=modern-lgu] .workspace-main .records-table th { font-size:.73rem; }
+[data-theme=modern-lgu] .workspace-main .records-table td { font-size:.85rem; }
+[data-theme=modern-lgu] .workspace-main .records-table tbody tr:hover { background:var(--canvas); }
+[data-theme=modern-lgu] .status-badge { font-size:.75rem; }
+[data-theme=modern-lgu] .quick-actions a { min-height:44px; }
+[data-theme=modern-lgu] .access-card h1 { font-size:clamp(1.8rem,3.5vw,2.4rem); font-weight:750; }
+[data-theme=modern-lgu] .access-card input:not([type=checkbox]) { min-height:48px; }
+[data-theme=modern-lgu] .verify-main h1 { font-weight:750; letter-spacing:-.035em; }
+[data-theme=modern-lgu] .verification-form,
+[data-theme=modern-lgu] .scanner-panel,
+[data-theme=modern-lgu] .verification-result {
+  border-radius:var(--radius);
+  box-shadow:0 8px 26px #14251f0c;
+}
+[data-theme=modern-lgu] .verification-form input,
+[data-theme=modern-lgu] .verification-form button { min-height:48px; }
+[data-theme=modern-lgu] .verification-result h2 { font-weight:750; }
+
+@media(min-width:801px) {
+  [data-theme=modern-lgu] .public-header { position:sticky; top:0; z-index:10; }
+  [data-theme=modern-lgu] .public-nav a,
+  [data-theme=modern-lgu] .nav-menu summary { min-height:36px; display:inline-flex; align-items:center; }
+  [data-theme=modern-lgu] .public-section { scroll-margin-top:230px; }
+}
+@media(max-width:800px) {
+  [data-theme=modern-lgu] .public-nav a,
+  [data-theme=modern-lgu] .nav-menu summary { min-height:44px; }
+  [data-theme=modern-lgu] .workspace-main { min-width:0; }
+}
+@media(max-width:520px) {
+  [data-theme=modern-lgu] .hero-copy > p:not(.eyebrow) { font-size:.95rem; }
+  [data-theme=modern-lgu] .section-heading { gap:.6rem; flex-wrap:wrap; }
+  [data-theme=modern-lgu] .verification-form input,
+  [data-theme=modern-lgu] .access-card input:not([type=checkbox]) { font-size:16px; }
+}
