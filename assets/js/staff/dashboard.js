@@ -14,7 +14,27 @@ export function mountDashboard(root, services, isAdmin, isCurrent) {
   const slots = el('div', '', { class: 'dashboard-content' });
   const refresh = button('↻ Refresh overview', load);
   heading(root, 'Dashboard overview', isAdmin ? 'Your barangay content, ID records and priorities in one place.' : 'Your content workspace. Keep public information up to date.', [el('a', 'View public website ↗', { href: '../index.html', target: '_blank', rel: 'noopener', class: 'button' }), refresh]);
-  root.append(slots);
+  const shortcuts = el('section', '', { class: 'dashboard-shortcuts', 'aria-label': 'Quick actions' });
+  shortcuts.append(el('h2', 'Quick actions'));
+  const quick = el('div', '', { class: 'dashboard-shortcut-grid' });
+  const actions = isAdmin ? [
+    ['verification', 'Manage IDs & QR', 'Search records and generate existing verification codes.'],
+    ['announcements', 'Announcements', 'Manage public notices and updates.'],
+    ['covers', 'Cover photos', 'Manage the existing homepage photos.'],
+    ['settings', 'Page settings', 'Update public information and availability.'],
+  ] : [
+    ['announcements', 'Announcements', 'Manage public notices and updates.'],
+    ['services', 'Services', 'Update service information.'],
+    ['forms', 'Forms', 'Manage downloadable documents.'],
+    ['gallery_items', 'Gallery', 'Manage published photos.'],
+  ];
+  for (const [route, title, description] of actions) {
+    const link = el('a', '', { href: '#' + route, class: 'dashboard-shortcut' });
+    link.append(el('strong', title), el('span', description), el('span', '→', { class: 'shortcut-arrow', 'aria-hidden': 'true' }));
+    quick.append(link);
+  }
+  shortcuts.append(quick);
+  root.append(shortcuts, slots);
   async function load() {
     const request = ++sequence; refresh.disabled = true; slots.replaceChildren(el('p', 'Loading current totals…', { class: 'notice' }));
     const [content, directory, ids, accounts] = await Promise.allSettled([services.content.overview(), services.directory.overview(), isAdmin ? services.verification.overview() : Promise.resolve(null), isAdmin ? services.editors.list() : Promise.resolve(null)]);
@@ -27,14 +47,14 @@ export function mountDashboard(root, services, isAdmin, isCurrent) {
       const rows = content.value.filter(row => row.table !== 'officials');
       const directoryRows = directory.status === 'fulfilled' ? directory.value.map(row => ({ ...row, table: `directory-${row.section}`, recent: [] })) : [];
       const metricRows = [...rows, ...directoryRows];
-      const total = metricRows.length && metricRows.every(r => r.total != null) ? metricRows.reduce((n, r) => n + r.total, 0) : null;
-      const published = metricRows.length && metricRows.every(r => r.published != null) ? metricRows.reduce((n, r) => n + r.published, 0) : null;
-      cards.append(metric('Published content', published, 'Visible to residents', 'highlight'), metric('Drafts & hidden', total != null && published != null ? total - published : null, 'Ready for your review'), metric('Content modules', metricRows.length, 'Connected to existing data'));
+      const total = directory.status === 'fulfilled' && metricRows.length && metricRows.every(r => !r.error && r.total != null) ? metricRows.reduce((n, r) => n + r.total, 0) : null;
+      const published = directory.status === 'fulfilled' && metricRows.length && metricRows.every(r => !r.error && r.published != null) ? metricRows.reduce((n, r) => n + r.published, 0) : null;
+      cards.append(metric('Published content', published, 'Visible to residents', 'highlight'), metric('Drafts & hidden', total != null && published != null ? total - published : null, 'Ready for your review'), metric('Content modules', directory.status === 'fulfilled' ? metricRows.length : null, 'Connected to existing data'));
       if (isAdmin) {
         const pending = accounts.status === 'fulfilled' ? (accounts.value.applications || []).filter(row => row.status === 'pending').length : null;
         cards.append(metric('Pending applications', pending, 'Content Admin access requests'));
       }
-      slots.append(cards);
+      slots.append(el('h2', 'Public content', { class: 'dashboard-section-title' }), cards);
       const graphs = el('div', '', { class: 'dashboard-grid' });
       graphs.append(barChart('Public content by module', metricRows.map(r => ({ label: r.label, value: r.published })), 'Current published / active records. Not page visits.'));
       const recent = el('section', '', { class: 'dashboard-panel' }); recent.append(el('h3', 'Recent content updates'));
@@ -49,12 +69,12 @@ export function mountDashboard(root, services, isAdmin, isCurrent) {
         const data = ids.value; const idCards = el('div', '', { class: 'metric-grid' });
         idCards.append(metric('Registered IDs', data.total, 'Existing verification records'), metric('Valid IDs', data.valid, 'Active and not expired', 'highlight'), metric('Expired IDs', data.expired, 'Review for renewal'), metric('Expiring in 30 days', data.due, 'Including today'));
         const graphs = el('div', '', { class: 'dashboard-grid' }); graphs.append(barChart('IDs acquired · last 6 months', data.monthly, 'Based on Date Acquired, not record creation date.'), barChart('ID validity breakdown', [{ label: 'Valid', value: data.valid }, { label: 'Expired', value: data.expired }, { label: 'Inactive / other', value: data.other }]));
-        slots.append(el('h3', 'ID management'), idCards, graphs);
+        slots.append(el('h2', 'ID management', { class: 'dashboard-section-title' }), idCards, graphs);
       } else slots.append(el('p', 'ID analysis unavailable: ' + ids.reason.message, { class: 'notice' }));
-      const quick = el('div', '', { class: 'quick-actions' });
-      [['verification', 'Manage IDs & QR →'], ['covers', 'Update cover photos →'], ['usage', 'System status & usage →'], ['design-studio', 'Open Design Studio →']].forEach(([route, title]) => quick.append(el('a', title, { href: `#${route}`, class: 'button' }))); slots.append(quick);
+      const tools = el('div', '', { class: 'quick-actions' });
+      [['usage', 'System status & usage →'], ['design-studio', 'Open Design Studio →']].forEach(([route, title]) => tools.append(el('a', title, { href: `#${route}`, class: 'button' }))); slots.append(tools);
     }
-    slots.append(el('p', `Last refreshed ${new Date().toLocaleTimeString('en-PH')}. Counts reflect current records; deleted history is not reconstructed.`, { class: 'muted compact' })); refresh.disabled = false;
+    slots.append(el('p', `Last refreshed ${new Date().toLocaleTimeString('en-PH', { timeZone: 'Asia/Manila' })}. Counts reflect current records; deleted history is not reconstructed.`, { class: 'muted compact' })); refresh.disabled = false;
   }
   load(); return () => { disposed = true; sequence++; };
 }
