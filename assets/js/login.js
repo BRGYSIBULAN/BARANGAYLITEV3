@@ -3,13 +3,13 @@
  * Depends on: login.html field IDs and core/auth.js through the service container.
  * Debug: form errors appear in #status; incorrect redirects require checking the live role.
  */
-import { getServices } from './core/services.js?v=74ce2e2fa5b2';
-import { accessSurface, applyAccessCover } from './design/access-renderer.js?v=74ce2e2fa5b2';
-import { watchDesign } from './design/runtime.js?v=74ce2e2fa5b2';
-import { designFailed } from './design/boot.js?v=74ce2e2fa5b2';
-import { brand } from './design/public-renderer.js?v=74ce2e2fa5b2';
-import { staffDestination } from './core/navigation.js?v=74ce2e2fa5b2';
-import { rememberDevice, setRememberDevice } from './core/client.js?v=74ce2e2fa5b2';
+import { getServices } from './core/services.js?v=f63d469bee96';
+import { accessSurface, applyAccessCover } from './design/access-renderer.js?v=f63d469bee96';
+import { watchDesign } from './design/runtime.js?v=f63d469bee96';
+import { designFailed } from './design/boot.js?v=f63d469bee96';
+import { brand } from './design/public-renderer.js?v=f63d469bee96';
+import { staffDestination } from './core/navigation.js?v=f63d469bee96';
+import { rememberDevice, setRememberDevice } from './core/client.js?v=f63d469bee96';
 
 // Waiting for DOMContentLoaded also waits for the deferred SDK script.
 function start() {

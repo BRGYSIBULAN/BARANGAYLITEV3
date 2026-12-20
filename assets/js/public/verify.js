@@ -4,18 +4,18 @@
  * Debug: manual needs ID plus last name; camera permission is requested only after Start camera.
  * Privacy: never list records, navigate arbitrary scanned URLs, upload frames, or log tokens.
  */
-import { getServices } from '../core/services.js?v=74ce2e2fa5b2';
-import { element as el } from '../core/dom.js?v=74ce2e2fa5b2';
-import { extractQrToken } from '../data/verification.js?v=74ce2e2fa5b2';
-import { fullName } from '../data/id-model.js?v=74ce2e2fa5b2';
-import { watchDesign } from '../design/runtime.js?v=74ce2e2fa5b2';
-import { beginDesignLoad, designFailed } from '../design/boot.js?v=74ce2e2fa5b2';
-import { publicHeader } from '../design/public-renderer.js?v=74ce2e2fa5b2';
-import { watchAvailability, maintenanceSurface } from './availability.js?v=74ce2e2fa5b2';
-import { defaultVisibility, moduleVisible } from '../data/visibility.js?v=74ce2e2fa5b2';
-import { watchVisibility, unavailableSurface } from './visibility.js?v=74ce2e2fa5b2';
+import { getServices } from '../core/services.js?v=f63d469bee96';
+import { element as el } from '../core/dom.js?v=f63d469bee96';
+import { extractQrToken } from '../data/verification.js?v=f63d469bee96';
+import { fullName } from '../data/id-model.js?v=f63d469bee96';
+import { watchDesign } from '../design/runtime.js?v=f63d469bee96';
+import { beginDesignLoad, designFailed } from '../design/boot.js?v=f63d469bee96';
+import { publicHeader } from '../design/public-renderer.js?v=f63d469bee96';
+import { watchAvailability, maintenanceSurface } from './availability.js?v=f63d469bee96';
+import { defaultVisibility, moduleVisible } from '../data/visibility.js?v=f63d469bee96';
+import { watchVisibility, unavailableSurface } from './visibility.js?v=f63d469bee96';
 
-import { civicIcon } from '../design/icons.js?v=74ce2e2fa5b2';
+import { civicIcon } from '../design/icons.js?v=f63d469bee96';
 
 /** Render only the fields authorized by the existing public verification RPC. */
 export function verificationResult(record) {
@@ -59,7 +59,7 @@ export function mountVerification(root, service, { checkAvailability = async () 
   const columns = el('div', '', { class: 'verify-options' }); columns.append(manual, scan);
   const result = el('div', '', { class: 'verification-output', role: 'status', 'aria-live': 'polite' }); root.append(columns, result);
   function stopCamera() { cameraGeneration++; scanner?.destroy(); scanner = undefined; video.srcObject?.getTracks().forEach(track => track.stop()); video.srcObject = null; video.hidden = true; start.disabled = false; stop.disabled = true; scanStatus.textContent = 'Camera is off.'; }
-  async function getScanner() { if (!Scanner) Scanner = (await import('../../vendor/qr-scanner.min.js?v=74ce2e2fa5b2')).default; return Scanner; }
+  async function getScanner() { if (!Scanner) Scanner = (await import('../../vendor/qr-scanner.min.js?v=f63d469bee96')).default; return Scanner; }
   async function lookup(operation, kind) {
     if (disposed) return;
     const request = ++generation; stopCamera(); result.replaceChildren(el('p', 'Checking the existing ID record…', { class: 'notice' })); submit.disabled = true;

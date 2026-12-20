@@ -3,10 +3,10 @@
  * Depends on: visibility and content services plus the shared staff UI primitives.
  * Debug: each card owns one dirty value; saving one card must preserve other unsaved cards.
  */
-import { element as el } from '../core/dom.js?v=74ce2e2fa5b2';
-import { heading, button, badge } from './ui.js?v=74ce2e2fa5b2';
-import { VISIBILITY_MODULES, defaultVisibility, moduleVisible } from '../data/visibility.js?v=74ce2e2fa5b2';
-import { DIRECTORY_SUBCATEGORIES } from '../data/contracts.js?v=74ce2e2fa5b2';
+import { element as el } from '../core/dom.js?v=f63d469bee96';
+import { heading, button, badge } from './ui.js?v=f63d469bee96';
+import { VISIBILITY_MODULES, defaultVisibility, moduleVisible } from '../data/visibility.js?v=f63d469bee96';
+import { DIRECTORY_SUBCATEGORIES } from '../data/contracts.js?v=f63d469bee96';
 
 const cloneConfig = config => ({ version: 1, modules: { ...config.modules }, groups: { ...config.groups } });
 

@@ -3,11 +3,11 @@
  * Depends on: model.js section ordering, DOM helpers, and published content/covers passed by caller.
  * Debug: inspect the data-section order and hero cover nesting; sample preview records never enter data services.
  */
-import { element as el, safeLink } from '../core/dom.js?v=74ce2e2fa5b2';
-import { PRESETS, normalizeDesign } from './model.js?v=74ce2e2fa5b2';
-import { createCarousel } from '../public/carousel.js?v=74ce2e2fa5b2';
-import { defaultVisibility, moduleVisible } from '../data/visibility.js?v=74ce2e2fa5b2';
-import { civicIcon } from './icons.js?v=74ce2e2fa5b2';
+import { element as el, safeLink } from '../core/dom.js?v=f63d469bee96';
+import { PRESETS, normalizeDesign } from './model.js?v=f63d469bee96';
+import { createCarousel } from '../public/carousel.js?v=f63d469bee96';
+import { defaultVisibility, moduleVisible } from '../data/visibility.js?v=f63d469bee96';
+import { civicIcon } from './icons.js?v=f63d469bee96';
 export const SECTIONS = Object.freeze({ announcements: ['Latest updates', 'News & advisories'], services: ['For every resident', 'Barangay services'], officials: ['Public leadership', 'Your barangay officials'], disclosures: ['Open governance', 'Transparency & reports'], gallery_items: ['Life in our barangay', 'Community gallery'], pages: ['Our barangay', 'About & programs'], forms: ['Ready to download', 'Forms & documents'], directory_entries: ['Stay connected', 'Contact directory'] });
 
 /** All links/images are constrained to HTTPS; database HTML is displayed as text, not executed. */

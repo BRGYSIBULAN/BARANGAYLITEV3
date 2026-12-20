@@ -3,24 +3,24 @@
  * Depends on: existing Auth/RLS services, route modules and the shared central stylesheet.
  * Debug: access is rechecked on every route/write; stale views are disposed before navigation.
  */
-import { getServices } from '../core/services.js?v=74ce2e2fa5b2';
-import { getClient } from '../core/client.js?v=74ce2e2fa5b2';
-import { CONTENT } from '../data/contracts.js?v=74ce2e2fa5b2';
-import { element as el } from '../core/dom.js?v=74ce2e2fa5b2';
-import { startRouter } from '../core/router.js?v=74ce2e2fa5b2';
-import { applyDesign, watchDesign } from '../design/runtime.js?v=74ce2e2fa5b2';
-import { designFailed } from '../design/boot.js?v=74ce2e2fa5b2';
-import { mountStudio } from '../design/studio.js?v=74ce2e2fa5b2';
-import { mountContent } from './content-screen.js?v=74ce2e2fa5b2';
-import { mountDashboard, mountUsage } from './dashboard.js?v=74ce2e2fa5b2';
-import { mountSettings, mountCovers } from './settings-screen.js?v=74ce2e2fa5b2';
-import { mountAccounts } from './accounts-screen.js?v=74ce2e2fa5b2';
-import { mountVisibility } from './visibility-screen.js?v=74ce2e2fa5b2';
-import { mountActivity } from './activity-screen.js?v=74ce2e2fa5b2';
-import { DELEGATED_MODULES } from '../data/permissions.js?v=74ce2e2fa5b2';
-import { DIRECTORY_ROUTE_KEYS, mountDirectory } from './directory-screen.js?v=74ce2e2fa5b2';
+import { getServices } from '../core/services.js?v=f63d469bee96';
+import { getClient } from '../core/client.js?v=f63d469bee96';
+import { CONTENT } from '../data/contracts.js?v=f63d469bee96';
+import { element as el } from '../core/dom.js?v=f63d469bee96';
+import { startRouter } from '../core/router.js?v=f63d469bee96';
+import { applyDesign, watchDesign } from '../design/runtime.js?v=f63d469bee96';
+import { designFailed } from '../design/boot.js?v=f63d469bee96';
+import { mountStudio } from '../design/studio.js?v=f63d469bee96';
+import { mountContent } from './content-screen.js?v=f63d469bee96';
+import { mountDashboard, mountUsage } from './dashboard.js?v=f63d469bee96';
+import { mountSettings, mountCovers } from './settings-screen.js?v=f63d469bee96';
+import { mountAccounts } from './accounts-screen.js?v=f63d469bee96';
+import { mountVisibility } from './visibility-screen.js?v=f63d469bee96';
+import { mountActivity } from './activity-screen.js?v=f63d469bee96';
+import { DELEGATED_MODULES } from '../data/permissions.js?v=f63d469bee96';
+import { DIRECTORY_ROUTE_KEYS, mountDirectory } from './directory-screen.js?v=f63d469bee96';
 
-import { civicIcon } from '../design/icons.js?v=74ce2e2fa5b2';
+import { civicIcon } from '../design/icons.js?v=f63d469bee96';
 
 /** Staff navigation groups one database-backed Directory into three focused managers. */
 export const STAFF_CONTENT_ROUTES = Object.freeze([

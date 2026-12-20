@@ -3,21 +3,21 @@
  * Depends on: core client/auth and the modules under data/.
  * Debug: follow a service name here to its implementation; tests inject a mock client.
  */
-import { getClient } from './client.js?v=74ce2e2fa5b2';
-import { createAuth } from './auth.js?v=74ce2e2fa5b2';
-import { createContent } from '../data/content.js?v=74ce2e2fa5b2';
-import { createSettings } from '../data/settings.js?v=74ce2e2fa5b2';
-import { createVerification } from '../data/verification.js?v=74ce2e2fa5b2';
-import { createStorage } from '../data/storage.js?v=74ce2e2fa5b2';
-import { createEditors } from '../data/editors.js?v=74ce2e2fa5b2';
-import { createApplications } from '../data/applications.js?v=74ce2e2fa5b2';
-import { createDesign } from '../data/design.js?v=74ce2e2fa5b2';
-import { createCovers } from '../data/covers.js?v=74ce2e2fa5b2';
-import { createUsage } from '../data/usage.js?v=74ce2e2fa5b2';
-import { createVisibility } from '../data/visibility.js?v=74ce2e2fa5b2';
-import { createPermissions } from '../data/permissions.js?v=74ce2e2fa5b2';
-import { createActivity } from '../data/activity.js?v=74ce2e2fa5b2';
-import { createDirectory } from '../data/directory.js?v=74ce2e2fa5b2';
+import { getClient } from './client.js?v=f63d469bee96';
+import { createAuth } from './auth.js?v=f63d469bee96';
+import { createContent } from '../data/content.js?v=f63d469bee96';
+import { createSettings } from '../data/settings.js?v=f63d469bee96';
+import { createVerification } from '../data/verification.js?v=f63d469bee96';
+import { createStorage } from '../data/storage.js?v=f63d469bee96';
+import { createEditors } from '../data/editors.js?v=f63d469bee96';
+import { createApplications } from '../data/applications.js?v=f63d469bee96';
+import { createDesign } from '../data/design.js?v=f63d469bee96';
+import { createCovers } from '../data/covers.js?v=f63d469bee96';
+import { createUsage } from '../data/usage.js?v=f63d469bee96';
+import { createVisibility } from '../data/visibility.js?v=f63d469bee96';
+import { createPermissions } from '../data/permissions.js?v=f63d469bee96';
+import { createActivity } from '../data/activity.js?v=f63d469bee96';
+import { createDirectory } from '../data/directory.js?v=f63d469bee96';
 
 /** Dependency injection keeps tests away from production accounts and records. */
 export function createServices(client) {

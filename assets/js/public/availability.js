@@ -4,9 +4,9 @@
  * Debug: refresh deduplicates reads; state changes must dispose the previous page/scanner.
  * Scope: this is website availability, not a replacement for database RLS or file permissions.
  */
-import { element as el } from '../core/dom.js?v=74ce2e2fa5b2';
-import { brand } from '../design/public-renderer.js?v=74ce2e2fa5b2';
-import { MAINTENANCE_DEFAULTS } from '../data/maintenance.js?v=74ce2e2fa5b2';
+import { element as el } from '../core/dom.js?v=f63d469bee96';
+import { brand } from '../design/public-renderer.js?v=f63d469bee96';
+import { MAINTENANCE_DEFAULTS } from '../data/maintenance.js?v=f63d469bee96';
 
 /** Recheck one small settings row, not every content table; hidden tabs do not poll. */
 export function watchAvailability(service, onChange, { intervalMs = 60000 } = {}) {
