@@ -1,0 +1,48 @@
+# Read-only preview validation; never deploys or writes to the repository.
+name: UI preview validation
+
+on:
+  push:
+    branches: [ui/modernization-v4]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ui-preview-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/ui/modernization-v4'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Generate content-derived asset versions
+        run: |
+          npm run version:assets
+          git diff --binary > "${RUNNER_TEMP}/ui-asset-versions.patch"
+      - name: Run regression tests
+        run: npm test
+      - name: Run source checks
+        run: npm run check
+      - name: Save generated version patch
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ui-asset-versions
+          path: ${{ runner.temp }}/ui-asset-versions.patch
+          if-no-files-found: error
+          retention-days: 7
+      - name: Require committed release versions before merging
+        run: |
+          if ! git diff --quiet; then
+            echo "::error::Apply the generated UI asset versions patch to this branch before merging."
+            exit 1
+          fi
